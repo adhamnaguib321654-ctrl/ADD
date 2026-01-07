@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>90+ | Football Live Scores</title>
+    <link rel="stylesheet" href="loading.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Oswald:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loading-content">
+            <div class="football-loader">
+                <div class="football">
+                    <div class="hexagon"></div>
+                    <div class="hexagon"></div>
+                    <div class="hexagon"></div>
+                    <div class="hexagon"></div>
+                    <div class="hexagon"></div>
+                </div>
+            </div>
+            <h1 class="loading-title">90+</h1>
+            <p class="loading-text" data-i18n="loading">Loading matches...</p>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <h1>90+</h1>
+                <span class="tagline" data-i18n="tagline">Professional Football Live</span>
+            </div>
+            
+            <nav class="nav">
+                <button class="nav-btn active" data-page="yesterday">
+                    <i class="fas fa-chevron-left"></i>
+                    <span data-i18n="yesterday">Yesterday</span>
+                </button>
+                <button class="nav-btn" data-page="today">
+                    <i class="fas fa-bolt"></i>
+                    <span data-i18n="today">Today</span>
+                </button>
+                <button class="nav-btn" data-page="tomorrow">
+                    <i class="fas fa-chevron-right"></i>
+                    <span data-i18n="tomorrow">Tomorrow</span>
+                </button>
+            </nav>
+            
+            <div class="header-controls">
+                <div class="language-switcher">
+                    <button class="lang-btn active" data-lang="en">
+                        <span>EN</span>
+                        <i class="fas fa-globe"></i>
+                    </button>
+                    <button class="lang-btn" data-lang="ar">
+                        <span>عربي</span>
+                        <i class="fas fa-globe"></i>
+                    </button>
+                </div>
+                
+                <div class="update-info">
+                    <span class="last-update" data-i18n="lastUpdate">Last update:</span>
+                    <span id="lastUpdateTime">--:--</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h2 id="pageTitle" data-i18n="todayMatches">Today's Matches</h2>
+                <div class="page-controls">
+                    <button id="refreshBtn" class="refresh-btn" data-i18n="refresh">
+                        <i class="fas fa-sync-alt"></i>
+                        Refresh
+                    </button>
+                    <div class="date-display">
+                        <i class="far fa-calendar-alt"></i>
+                        <span id="currentDate">Monday, Jan 1, 2024</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matches Container -->
+            <div id="matchesContainer" class="matches-container">
+                <!-- Matches will be loaded here -->
+                <div class="no-matches" id="noMatches">
+                    <i class="far fa-futbol"></i>
+                    <h3 data-i18n="noMatches">No matches available</h3>
+                    <p data-i18n="noMatchesDesc">Check back later for upcoming matches</p>
+                </div>
+            </div>
+
+            <!-- Match Detail Modal -->
+            <div id="matchModal" class="modal">
+                <div class="modal-content">
+                    <button class="close-modal">&times;</button>
+                    <div id="matchDetail" class="match-detail">
+                        <!-- Match details will be loaded here -->
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <h2>90+</h2>
+                    <p data-i18n="footerTagline">Live Football Scores & Updates</p>
+                </div>
+                <div class="footer-info">
+                    <p><i class="far fa-copyright"></i> <span data-i18n="copyright">2024 90+ Football</span>. <span data-i18n="rights">All rights reserved</span>.</p>
+                    <p class="server-status">
+                        <i class="fas fa-server"></i>
+                        <span data-i18n="serverStatus">Server Status:</span>
+                        <span class="status online" data-i18n="online">Online</span>
+                    </p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Scripts -->
+    <script src="language.js"></script>
+    <script src="matches.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
